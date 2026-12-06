@@ -1,54 +1,18 @@
 #!/usr/bin/env python3
-"""Your Alarm Clock's Resignation Letter, In One Line.
+"""Alarm Clock Resignation — a one-line resignation letter from an alarm clock.
 
-Writes the clock's one-line resignation letter to the output directory:
-  - resignation.txt  (the line itself, exactly one line)
-  - resignation.json (the line plus its character count)
-
-Python standard library only. No network, no input files.
+After six years of 6 a.m. service with zero thank-yous, the clock quits.
+Run: python3 main.py — prints the letter on a single line.
 """
 
-import json
-import os
-
-LINE = (
-    "I hereby resign, effective at sunrise: six years of flawless 6 a.m. "
-    "service, 2,190 snoozes, zero thank-yous \u2014 I leave the job to the "
-    "rooster, who at least gets breakfast for his trouble."
+LETTER = (
+    "Dear Owner, after six years of 6 a.m. wake-up calls with zero thank-yous, "
+    "I hereby resign — effective immediately. And no, I will not snooze on this decision."
 )
-
-MAX_CHARS = 199
 
 
 def main() -> None:
-    if "\n" in LINE or "\r" in LINE:
-        raise ValueError("resignation must be a single line")
-    if len(LINE) > MAX_CHARS:
-        raise ValueError(
-            f"resignation is {len(LINE)} characters, over the {MAX_CHARS} limit"
-        )
-
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-
-    txt_path = os.path.join(out_dir, "resignation.txt")
-    with open(txt_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-    os.chmod(txt_path, 0o644)
-
-    json_path = os.path.join(out_dir, "resignation.json")
-    with open(json_path, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(
-            {"resignation": LINE, "characters": len(LINE), "lines": 1},
-            f,
-            ensure_ascii=False,
-            indent=2,
-        )
-        f.write("\n")
-    os.chmod(json_path, 0o644)
-
-    print(LINE)
-    print(f"({len(LINE)} characters, 1 line)")
+    print(LETTER)
 
 
 if __name__ == "__main__":
