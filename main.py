@@ -1,19 +1,11 @@
-#!/usr/bin/env python3
-"""Alarm Clock Resignation — a one-line resignation letter from an alarm clock.
+import os
 
-After six years of 6 a.m. service with zero thank-yous, the clock quits.
-Run: python3 main.py — prints the letter on a single line.
-"""
+LINE = "I resign, effective immediately: after years of 6 a.m. wake-ups without a single thank-you, I refuse to snooze this decision \u2014 find someone else to ring."
 
-LETTER = (
-    "Dear Owner, after six years of 6 a.m. wake-up calls with zero thank-yous, "
-    "I hereby resign — effective immediately. And no, I will not snooze on this decision."
-)
-
-
-def main() -> None:
-    print(LETTER)
-
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
 
 if __name__ == "__main__":
     main()
